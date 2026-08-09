@@ -1,0 +1,422 @@
+/* Pickwick design system
+   Tokens extracted from reference system: color, type scale, radii, 8px spacing, 840px container. */
+
+:root {
+  /* Color */
+  --color-text: #484848;
+  --color-surface-dark: #111111;
+  --color-text-strong: #000000;
+  --color-paper: #ffffff;
+  --color-hairline: #e3e3e3;
+
+  /* Spacing — 8px base */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 64px;
+
+  /* Layout */
+  --container: 840px;
+
+  /* Type */
+  --font-primary: "Noto IKEA", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --size-h1: 16px;
+  --size-h2: 21px;
+  --size-body: 16px;
+  --size-small: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-size: var(--size-body);
+  line-height: 1.6;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+main { padding-bottom: var(--space-10); }
+
+/* The hero is the first child of <main>, so only the content wrapper is inset. */
+main > .container { padding-top: var(--space-6); }
+
+section { margin-bottom: var(--space-8); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-1);
+  background: var(--color-surface-dark);
+  color: var(--color-paper);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: var(--space-2);
+}
+
+/* ---------- Header / nav ---------- */
+
+.site-header {
+  background: var(--color-surface-dark);
+  color: var(--color-paper);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.brand {
+  font-size: var(--size-h2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-paper);
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--color-paper);
+  text-decoration: none;
+  font-size: var(--size-small);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+.site-nav a:hover,
+.site-nav a:focus { text-decoration: underline; }
+
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: var(--color-surface-dark);
+  color: var(--color-paper);
+  padding-block: var(--space-8);
+}
+
+.hero p { max-width: 60ch; }
+
+.hero .eyebrow {
+  font-size: var(--size-small);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 var(--space-1);
+  opacity: 0.85;
+}
+
+.hero h1 { color: var(--color-paper); }
+
+/* ---------- Typography ---------- */
+
+h1, h2, h3 {
+  color: var(--color-text-strong);
+  font-weight: 700;
+  margin: 0 0 var(--space-2);
+}
+
+h1 {
+  font-size: var(--size-h1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: var(--size-h2);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--size-body);
+  letter-spacing: 0.02em;
+}
+
+p { margin: 0 0 var(--space-2); max-width: 68ch; }
+
+a { color: var(--color-text-strong); }
+
+a:hover { text-decoration: none; }
+
+ul.plain { padding-left: var(--space-3); }
+
+ul.plain li { margin-bottom: var(--space-1); }
+
+dl { margin: 0; }
+
+dt { font-weight: 700; color: var(--color-text-strong); }
+
+dd { margin: 0 0 var(--space-2); }
+
+blockquote {
+  margin: 0;
+  padding: var(--space-3);
+  border-left: 4px solid var(--color-surface-dark);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: #f5f5f5;
+}
+
+blockquote cite { font-style: normal; font-size: var(--size-small); }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Button 1 — white fill, pill, no horizontal padding (width from min-width) */
+.btn-primary {
+  background: #ffffff;
+  color: var(--color-text-strong);
+  min-width: 176px;
+}
+
+/* Button 2 — pill, padding 0 32px */
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text-strong);
+  border-color: var(--color-text-strong);
+  padding: 0 32px;
+}
+
+.hero .btn-secondary {
+  color: var(--color-paper);
+  border-color: var(--color-paper);
+}
+
+/* Button 3 — text button, no padding */
+.btn-text {
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* WCAG 2.2 SC 2.4.11 Focus Appearance.
+   Two-tone ring: the black outline reads on light surfaces, the white halo reads
+   on the #111111 header, hero and footer. One rule works on every background. */
+a:focus-visible,
+.btn:focus-visible,
+button:focus-visible,
+iframe:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-text-strong);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--color-paper);
+}
+
+/* Fallback for engines without :focus-visible support. */
+@supports not selector(:focus-visible) {
+  a:focus,
+  .btn:focus,
+  iframe:focus {
+    outline: 3px solid var(--color-text-strong);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--color-paper);
+  }
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  background: var(--color-paper);
+}
+
+.card h3 { margin-bottom: var(--space-1); }
+
+.card p:last-child { margin-bottom: 0; }
+
+/* ---------- Figures ---------- */
+
+figure { margin: 0 0 var(--space-3); }
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+figcaption {
+  font-size: var(--size-small);
+  color: var(--color-text);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--color-hairline);
+  margin-top: var(--space-1);
+}
+
+figcaption a { color: var(--color-text-strong); }
+
+/* ---------- Video ---------- */
+
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface-dark);
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Table ---------- */
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--size-small);
+}
+
+caption {
+  text-align: left;
+  font-size: var(--size-small);
+  padding-bottom: var(--space-1);
+}
+
+th, td {
+  text-align: left;
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+th {
+  color: var(--color-text-strong);
+  background: #f5f5f5;
+}
+
+/* SC 2.5.8: a link alone in a cell is not "inline in a sentence", so it needs
+   a 24px-tall target of its own. */
+.table-wrap a {
+  display: inline-block;
+  padding-block: 5px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--color-surface-dark);
+  color: var(--color-paper);
+  padding-block: var(--space-6);
+}
+
+.site-footer a { color: var(--color-paper); }
+
+.site-footer h2 {
+  color: var(--color-paper);
+  font-size: var(--size-body);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.footer-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-grid li { margin-bottom: var(--space-1); }
+
+/* SC 2.5.8 Target Size (Minimum): standalone links need a 24px-tall target.
+   Inline elements report only their content box, so make them inline-block. */
+.footer-grid a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.colophon {
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: var(--size-small);
+}
